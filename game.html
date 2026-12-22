@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis &amp; Tebak Kata</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <!-- OPENING -->
+  <div class="opening" id="opening">
+    <div class="opening-content">
+      <div class="opening-logo">🎮</div>
+      <h1>QuizWord.io</h1>
+      <p>Uji pengetahuanmu, asah logika, dan raih skor tertinggi!</p>
+
+      <button class="btn-mulai" onclick="bukaBeranda()">▶ Mulai</button>
+
+      <div class="loading-bar"><span></span></div>
+      <small>Teknologi Informasi • Kuis • Tebak Kata</small>
+    </div>
+  </div>
+
+  <!-- BERANDA -->
+  <div class="card hidden" id="beranda">
+    <h1>🎮 Kuis &amp; Tebak Kata</h1>
+    <p class="info">Pilih mode permainan yang ingin kamu mainkan.</p>
+
+    <button class="btn-mode btn-kuis" onclick="mulaiGame('kuis')">
+      📚 Kuis
+      <span>Soal pilihan ganda seputar teknologi informasi</span>
+    </button>
+
+    <button class="btn-mode btn-kata" onclick="mulaiGame('kata')">
+      🔤 Tebak Kata
+      <span>Ketik jawaban dari petunjuk yang diberikan</span>
+    </button>
+
+    <div class="best-score">
+      🏆 Skor Terbaik: <strong id="skorTerbaik">0</strong>
+    </div>
+
+    <p class="info">Setiap jawaban benar bernilai 10 poin.<br>Waktu per soal: 20 detik.</p>
+    <a class="btn-download" href="QuizWords.zip" download>⬇ Unduh Game</a>
+  </div>
+
+  <!-- AREA GAME -->
+  <div class="card hidden" id="game">
+    <div class="topbar">
+      <button class="ghost" onclick="kembaliKeBeranda()">← Beranda</button>
+    </div>
+
+    <p id="timer">Waktu: 20</p>
+    <h3 id="soal">Klik Mulai untuk main!</h3>
+
+    <div id="pilihan"></div>
+
+    <div id="areaKata" class="hidden">
+      <input
+        type="text"
+        id="inputKata"
+        placeholder="Ketik jawabanmu..."
+        autocomplete="off"
+        onkeydown="if(event.key === 'Enter') cekJawabanKata()"
+      >
+      <button onclick="cekJawabanKata()">Jawab</button>
+    </div>
+
+    <p id="hasil"></p>
+    <p>
+      Skor: <span id="skor">0</span> |
+      Soal: <span id="nomor">0</span>/<span id="totalSoal">0</span>
+    </p>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
